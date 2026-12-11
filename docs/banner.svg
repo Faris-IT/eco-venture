@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="EcoVenture Indonesia - Explore More, Leave Less">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#245C45"/><stop offset="1" stop-color="#193F30"/></linearGradient></defs>
+  <rect width="1200" height="360" rx="24" fill="url(#g)"/>
+  <circle cx="990" cy="105" r="46" fill="#F7F5EF" opacity=".9"/>
+  <path d="M640 360 880 130 1000 260 1070 195 1200 320V336Q1200 360 1176 360Z" fill="#A8C3A0" opacity=".55"/>
+  <path d="M500 360 730 220 860 310 1030 250 1200 360Z" fill="#8A6A4A" opacity=".6"/>
+  <g font-family="Poppins, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="80" y="112" font-size="22" letter-spacing="5" fill="#A8C3A0">SUSTAINABLE TRAVEL</text>
+    <text x="76" y="194" font-size="76" font-weight="800" fill="#FFFFFF">EcoVenture</text>
+    <text x="80" y="250" font-size="32" fill="#E8F0EA">Explore More, Leave Less.</text>
+    <text x="80" y="305" font-size="20" fill="#A8C3A0">Laravel 12  ·  Filament 5  ·  Blade</text>
+  </g>
+</svg>

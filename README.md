@@ -1,59 +1,148 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="docs/banner.svg" alt="EcoVenture Indonesia" width="100%">
 </p>
 
-## About Laravel
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.2+">
+  <img src="https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white" alt="Laravel 12">
+  <img src="https://img.shields.io/badge/Filament-5-F59E0B" alt="Filament 5">
+  <img src="https://img.shields.io/badge/SQLite-default-003B57?logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/License-MIT-245C45" alt="MIT License">
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+  Website company profile dan katalog produk ramah lingkungan untuk <b>EcoVenture Indonesia</b>,<br>
+  lengkap dengan panel admin untuk mengelola kontennya.
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+<p align="center">
+  <a href="#-fitur">Fitur</a> •
+  <a href="#-instalasi">Instalasi</a> •
+  <a href="#-panel-admin">Panel Admin</a> •
+  <a href="#-struktur-database">Database</a>
+</p>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## ✨ Fitur
 
-## Learning Laravel
+### 🌍 Halaman publik
+- **Landing page** responsif: Hero, About, Produk unggulan, Eco Tourism, Galeri, Tim, dan Kontak
+- **Katalog produk** dengan pencarian, filter kategori, dan pagination
+- **Detail produk** beserta produk terkait
+- **Galeri** dengan filter Products, Nature, dan Adventure
+- **Form kontak** dengan validasi, tersimpan ke database
+- Animasi scroll reveal, navbar dinamis, dan menu mobile
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 🔐 Panel admin (Filament)
+- CRUD **Produk, Kategori, Galeri, Tim,** dan **Pesan Kontak**
+- Upload gambar dengan image editor untuk produk
+- Status pesan: `unread`, `read`, `replied`
+- Widget statistik di dashboard
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🛠️ Teknologi
 
-## Laravel Sponsors
+| Bagian | Teknologi |
+|---|---|
+| Backend | PHP 8.2+, Laravel 12 |
+| Admin panel | Filament 5 |
+| Tampilan | Blade, CSS, JavaScript murni |
+| Database | SQLite (bawaan), bisa diganti MySQL/PostgreSQL |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🚀 Instalasi
 
-### Premium Partners
+**Kebutuhan:** PHP 8.2+ (dengan ekstensi `intl` dan SQLite), Composer, serta Node.js 20.19+ atau 22.12+.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+git clone https://github.com/Faris-IT/eco-venture.git
+cd eco-venture
 
-## Contributing
+composer install
+cp .env.example .env
+php artisan key:generate
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+php artisan migrate        # jawab "yes" jika diminta membuat file SQLite
+php artisan storage:link   # agar gambar upload tampil
+php artisan serve
+```
 
-## Code of Conduct
+Buka **http://localhost:8000**. Tampilan publik memakai file di `public/css` dan `public/js`, jadi tidak perlu build aset.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🔑 Panel Admin
 
-## Security Vulnerabilities
+Buat akun admin, lalu buka **http://localhost:8000/admin**:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan make:filament-user
+```
 
-## License
+Website masih kosong setelah instalasi. Isi **Kategori** terlebih dahulu, lalu Produk (aktifkan *Featured Product* agar muncul di beranda), Galeri, dan Tim.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+> **Catatan deploy:** di luar environment `local`, Filament menolak akses panel sampai model `User` mengimplementasikan `FilamentUser` dan method `canAccessPanel()`.
+
+## 🗺️ Rute
+
+| Method | URL | Keterangan |
+|---|---|---|
+| GET | `/` | Beranda |
+| GET | `/products` | Katalog produk |
+| GET | `/products/{slug}` | Detail produk |
+| POST | `/contact` | Kirim pesan |
+| GET | `/admin` | Panel admin |
+
+## 🗃️ Struktur Database
+
+```mermaid
+erDiagram
+    CATEGORIES ||--o{ PRODUCTS : memiliki
+    CATEGORIES {
+        string name
+        string slug
+        text description
+    }
+    PRODUCTS {
+        string name
+        string slug
+        decimal price
+        string image
+        boolean is_featured
+    }
+    GALLERIES {
+        string title
+        string category
+        string image
+    }
+    TEAMS {
+        string name
+        string position
+        string photo
+    }
+    CONTACTS {
+        string name
+        string email
+        string subject
+        text message
+        enum status
+    }
+```
+
+## 📁 Struktur Proyek
+
+```text
+app/
+├── Filament/          # Resource & widget panel admin
+├── Http/Controllers/  # Home, Product, Contact
+└── Models/
+database/migrations/
+public/css, public/js  # Style & interaksi halaman publik
+resources/views/       # Template Blade
+routes/web.php
+```
+
+## 👤 Author
+
+**Muhammad Faris** · [GitHub @Faris-IT](https://github.com/Faris-IT)
+
+## 📄 Lisensi
+
+Dirilis di bawah [MIT License](LICENSE).
+
+<p align="center">🌿 Jika proyek ini bermanfaat, beri ⭐ ya!</p>
