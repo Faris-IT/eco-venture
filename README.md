@@ -37,6 +37,7 @@
 - Upload gambar dengan image editor untuk produk
 - Status pesan: `unread`, `read`, `replied`
 - Widget statistik di dashboard
+- Hak akses berdasarkan role: admin, sales, dan customer service
 
 ## 🛠️ Teknologi
 
@@ -76,7 +77,20 @@ php artisan make:filament-user
 
 Website masih kosong setelah instalasi. Isi **Kategori** terlebih dahulu, lalu Produk (aktifkan *Featured Product* agar muncul di beranda), Galeri, dan Tim.
 
-> **Catatan deploy:** di luar environment `local`, Filament menolak akses panel sampai model `User` mengimplementasikan `FilamentUser` dan method `canAccessPanel()`.
+### Hak akses
+
+| Role | Akses menu |
+|---|---|
+| `admin` | Semua menu |
+| `sales` | Produk dan Kategori |
+| `customer_service` | Pesan Kontak |
+| `user` (default) | Tidak bisa masuk panel |
+
+Akun baru otomatis ber-role `user`. Setelah membuat akun, ubah role-nya lewat `php artisan tinker`:
+
+```php
+App\Models\User::where('email', 'email@anda.com')->update(['role' => 'admin']);
+```
 
 ## 🗺️ Rute
 
@@ -130,7 +144,8 @@ erDiagram
 app/
 ├── Filament/          # Resource & widget panel admin
 ├── Http/Controllers/  # Home, Product, Contact
-└── Models/
+├── Models/
+└── Policies/          # Aturan hak akses per role
 database/migrations/
 public/css, public/js  # Style & interaksi halaman publik
 resources/views/       # Template Blade
