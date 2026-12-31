@@ -55,4 +55,9 @@ class GalleryResource extends Resource
             'edit' => EditGallery::route('/{record}/edit'),
         ];
     }
+
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->can('viewAny', \App\Models\Gallery::class) ?? false;
+    }
 }

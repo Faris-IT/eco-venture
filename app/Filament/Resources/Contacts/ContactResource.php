@@ -55,4 +55,9 @@ class ContactResource extends Resource
             'edit' => EditContact::route('/{record}/edit'),
         ];
     }
+
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->can('viewAny', \App\Models\Contact::class) ?? false;
+    }
 }

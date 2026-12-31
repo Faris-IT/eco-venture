@@ -55,4 +55,9 @@ class TeamResource extends Resource
             'edit' => EditTeam::route('/{record}/edit'),
         ];
     }
+
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->can('viewAny', \App\Models\Team::class) ?? false;
+    }
 }

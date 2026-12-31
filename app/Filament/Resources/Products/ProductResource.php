@@ -55,4 +55,9 @@ class ProductResource extends Resource
             'edit' => EditProduct::route('/{record}/edit'),
         ];
     }
+
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->can('viewAny', \App\Models\Product::class) ?? false;
+    }
 }
